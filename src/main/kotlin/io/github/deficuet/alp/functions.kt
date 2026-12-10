@@ -18,9 +18,13 @@ fun analyzePainting(
     filePath: Path,
     assetSystemRoot: Path,
     dependenciesTable: Map<String, List<String>>,
+    defaultUnityVersion: String? = null,
     debugOutput: (String) -> Unit = {  },
 ): AnalyzeStatus {
-    val manager = UnityAssetManager.new(assetSystemRoot, debugOutput = debugOutput)
+    val manager = UnityAssetManager.new(
+        assetSystemRoot,
+        debugOutput = debugOutput,
+        defaultUnityVersion = defaultUnityVersion)
     val checkResult = checkFile(filePath, manager)
     if (checkResult !is PreCheckStatus) {
         manager.close()

@@ -29,13 +29,13 @@ internal fun checkFile(filePath: Path, manager: UnityAssetManager): AnalyzeStatu
         return AnalyzeStatus(false, "加载AssetBundle失败")
     }
     if (context.objectList.isEmpty()) {
-        return AnalyzeStatus(false)
+        return AnalyzeStatus(false, "Object列表为空")
     }
     val bundle = context.objectList.firstOfOrNull<AssetBundle>()
         ?: return AnalyzeStatus(false)
     val baseGameObject = bundle.mContainer.values.first()[0].asset.safeGetObj()
     if (baseGameObject == null || baseGameObject !is GameObject || baseGameObject.mTransform == null) {
-        return AnalyzeStatus(false)
+        return AnalyzeStatus(false, "找不到可用GameObject")
     }
     return PreCheckStatus(baseGameObject, true, "")
 }
